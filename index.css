@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-black: #0a0a0f;
+  --color-dark: #0f0f1a;
+  --color-surface: #1a1a2e;
+  --color-surface2: #252540;
+  --color-gold: #ffd700;
+  --color-blue: #0077ff;
+  --color-green: #00c853;
+  --color-red: #ff1744;
+  --color-purple: #7c3aed;
+  --color-cyan: #00e5ff;
+  --color-orange: #ff6600;
+  --color-muted: #8888aa;
+
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-black text-[#f0f0f0] font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-linear-to-r from-gold to-orange text-black font-bold py-3 px-8 rounded-md hover:opacity-90 transition-all shadow-[0_4px_24px_rgba(255,215,0,0.3)];
+  }
+  .btn-outline-gold {
+    @apply border-2 border-gold text-gold font-bold py-3 px-8 rounded-md hover:bg-gold hover:text-black transition-all;
+  }
+  .trading-card {
+    @apply bg-surface border border-surface2 rounded-xl p-6 hover:border-gold/30 transition-all duration-300;
+  }
+}
+
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+.candlestick-bg {
+  background-image: linear-gradient(rgba(26, 26, 46, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 26, 46, 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
